@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071812">
+  <meta name="description" content="Різдвяна добірка зі 100 подарунків і вражень для Каріни.">
+  <title>100 подарунків для Каріни</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/gifts.js" defer></script>
+  <script src="gifts-app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="#start">❋ <span>Різдво для Каріни</span></a>
+      <div class="progress-group">
+        <label id="count-label" for="gift-progress" aria-live="polite">Відкрито 0 зі 100</label>
+        <progress id="gift-progress" value="0" max="100"></progress>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="start" aria-labelledby="main-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="salutation">Каріно, з Різдвом!</p>
+          <h1 id="main-title">100 подарунків<br><em>для Каріни</em></h1>
+          <p class="intro">Дизайн, танці й маленькі пригоди. Відкривай подарунки вдома або знаходь враження поруч — у Малагі, Марбельї та Естепоні.</p>
+          <button type="button" class="gold-button" id="random-gift">Відкрити подарунок <span aria-hidden="true">✦</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="shell collection" id="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <h2 id="collection-title">Під ялинкою</h2>
+        <a class="quiet-link" href="#start">На початок ↑</a>
+      </div>
+      <div class="filters" id="filters" aria-label="Категорії подарунків" role="group"></div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <ul class="gift-grid" id="gift-grid"></ul>
+      <noscript><p>Увімкни JavaScript, щоб відкривати коробочки. Усю добірку також можна переглянути у <a href="100-gifts-research.md">списку подарунків</a>.</p></noscript>
+    </section>
+  </main>
+  <dialog class="gift-dialog" id="gift-dialog" aria-labelledby="gift-title">
+    <div class="gift-reveal">
+      <button class="close-gift" id="close-gift" type="button" aria-label="Закрити картку" autofocus>×</button>
+      <span class="reveal-star" aria-hidden="true">✦</span>
+      <p class="gift-index" id="gift-index"></p>
+      <h2 id="gift-title"></h2>
+      <p class="gift-meta" id="gift-meta"></p>
+      <p class="gift-terms" id="gift-terms"></p>
+      <p class="gift-date" id="gift-date" hidden></p>
+      <a class="gold-button gift-link" id="gift-link" target="_blank" rel="noopener noreferrer">Перейти до подарунка <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
+</body>
+</html>
