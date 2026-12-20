@@ -1,6 +1,5 @@
-const { categories, gifts, replacedIds } = catalogue;
-const storageKey = "karina-christmas-opened-v2";
-const previousStorageKey = "karina-christmas-opened-v1";
+const { categories, gifts, replacedIds, replacedSinceV1 } = catalogue;
+const storageKey = "karina-christmas-opened-v3";
 const giftsById = new Map(gifts.map(gift => [gift.id, gift]));
 // Start with a mix of Karina's interests, then spread each category across the grid.
 const openingIds = [1, 81, 94, 68, 37, 65, 95, 33, 74, 57];
@@ -34,10 +33,11 @@ let focusBeforeOpen = null;
 
 try {
   const current = localStorage.getItem(storageKey);
-  const saved = JSON.parse(current ?? localStorage.getItem(previousStorageKey) ?? "[]");
-  const replaced = new Set(replacedIds);
+  const previous = current === null ? localStorage.getItem("karina-christmas-opened-v2") : null;
+  const saved = JSON.parse(current ?? previous ?? localStorage.getItem("karina-christmas-opened-v1") ?? "[]");
+  const replaced = new Set(current !== null ? [] : previous !== null ? replacedIds : replacedSinceV1);
   if (Array.isArray(saved)) {
-    opened = new Set(saved.filter(id => giftsById.has(id) && (current !== null || !replaced.has(id))));
+    opened = new Set(saved.filter(id => giftsById.has(id) && !replaced.has(id)));
   }
 } catch {
   // The gifts still work when browser storage is unavailable.
